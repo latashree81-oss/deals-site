@@ -6,30 +6,776 @@
   <title>Daily India Loot Deals & Price Drops</title>
   <meta name="cuelinks-verification" content="VERIFY-CL-JCLNSLMM">
   <meta name="description" content="Latest curated Flipkart, Amazon, Myntra and Ajio discounts updated automatically." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; background: #0f172a; color: #f8fafc; }
-    h1 { font-size: 1.5rem; margin-bottom: 16px; }
-    .deal { background: #1e293b; border-radius: 10px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .deal a { background: #22c55e; color: #052e16; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 6px; white-space: nowrap; }
-    .meta { color: #94a3b8; font-size: 0.8rem; margin-top: 4px; }
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0e1525;
+      --card: #121b2f;
+      --card-hover: #17223b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #4ade80;
+      --accent-ink: #042411;
+      --fire: #fb923c;
+      --amazon: #ff9900;
+      --flipkart: #38bdf8;
+      --myntra: #f43f5e;
+      --ajio: #c084fc;
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(34, 197, 94, 0.14), transparent 70%),
+        radial-gradient(650px 360px at 85% 0%, rgba(56, 189, 248, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      color: #86efac;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .refresh-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Controls */
+    .controls {
+      background: rgba(14, 21, 37, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px 9px 36px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      pointer-events: none;
+      font-size: 0.88rem;
+    }
+
+    .sort-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(148, 163, 184, 0.07);
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .count-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Deal Cards */
+    .deals-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deal {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .deal:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .deal-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .deal-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .deal-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.24);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .deal-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .store-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .store-amazon { color: #fdba74; background: rgba(255, 153, 0, 0.14); border-color: rgba(255, 153, 0, 0.3); }
+    .store-flipkart { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.3); }
+    .store-myntra { color: #fda4af; background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.3); }
+    .store-ajio { color: #e9d5ff; background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.3); }
+    .store-loot { color: #86efac; background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.3); }
+
+    .discount-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.16);
+      color: #fdba74;
+    }
+
+    .deal-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.88rem;
+    }
+
+    .price-now {
+      font-weight: 700;
+      color: #86efac;
+    }
+
+    .price-old {
+      color: #64748b;
+      text-decoration: line-through;
+      font-size: 0.8rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.77rem;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .copy-btn.copied {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .deal a.grab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 9px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.28);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .deal a.grab-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.38);
+    }
+
+    .deal a.grab-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Skeleton & Empty States */
+    .skeleton {
+      height: 82px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #121b2f 25%, #1b2844 50%, #121b2f 75%);
+      background-size: 200% 100%;
+      border: 1px solid var(--border);
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .state-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: #64748b;
+      font-size: 0.76rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .deal {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .deal-actions {
+        justify-content: flex-end;
+      }
+
+      .deal a.grab-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>🔥 Today's Best Deals</h1>
-  <div id="list">Loading latest deals...</div>
+  <div class="container">
+    <div class="topbar">
+      <span class="live-pill"><span class="live-dot"></span>Auto-Updating Loot Feed</span>
+      <button type="button" class="refresh-btn" id="refreshBtn" title="Fetch latest deals.json">↻ Refresh</button>
+    </div>
+
+    <header class="hero">
+      <h1>🔥 Today's Best Deals</h1>
+      <p class="subtitle">Curated price drops and flash offers across Amazon, Flipkart, Myntra &amp; Ajio.</p>
+    </header>
+
+    <section class="controls" aria-label="Filter and search deals">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search products, brands, or keywords..."
+            autocomplete="off"
+          />
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort deals">
+          <option value="latest">Sort: Latest First</option>
+          <option value="discount">Sort: Biggest Discount</option>
+          <option value="price-asc">Sort: Lowest Price</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <div class="chips" id="storeChips" role="group" aria-label="Filter by store">
+          <button type="button" class="chip active" data-store="all">All Stores</button>
+          <button type="button" class="chip" data-store="amazon">Amazon</button>
+          <button type="button" class="chip" data-store="flipkart">Flipkart</button>
+          <button type="button" class="chip" data-store="myntra">Myntra</button>
+          <button type="button" class="chip" data-store="ajio">Ajio</button>
+        </div>
+        <span class="count-label" id="countLabel">Loading...</span>
+      </div>
+    </section>
+
+    <main id="list" class="deals-stack" aria-live="polite">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </main>
+
+    <footer>
+      <span>Prices &amp; stock can change rapidly during flash sales.</span>
+      <span>Affiliate / sponsored links may earn commission.</span>
+    </footer>
+  </div>
+
   <script>
-    fetch('deals.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(deals => {
-        const el = document.getElementById('list');
-        if (!deals.length) { el.innerHTML = '<p>New deals dropping shortly.</p>'; return; }
-        el.innerHTML = deals.map(d =>
-          `<div class="deal">
-            <div><div>${d.title}</div><div class="meta">${d.time || ''}</div></div>
-            <a href="${d.link}" target="_blank" rel="nofollow sponsored">Grab Deal</a>
-          </div>`
-        ).join('');
+    const listEl = document.getElementById('list');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const storeChipsEl = document.getElementById('storeChips');
+    const countLabel = document.getElementById('countLabel');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    let allDeals = [];
+    let activeStore = 'all';
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function safeUrl(url) {
+      try {
+        const parsed = new URL(String(url || ''), window.location.href);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+      } catch (_) {}
+      return '#';
+    }
+
+    function detectStore(deal) {
+      const explicit = String(deal.store || deal.platform || '').toLowerCase();
+      const hay = `${explicit} ${deal.title || ''} ${deal.link || ''}`.toLowerCase();
+      if (hay.includes('amazon') || hay.includes('amzn')) return 'amazon';
+      if (hay.includes('flipkart') || hay.includes('fkrt')) return 'flipkart';
+      if (hay.includes('myntra')) return 'myntra';
+      if (hay.includes('ajio')) return 'ajio';
+      return 'loot';
+    }
+
+    function storeLabel(storeKey) {
+      const map = {
+        amazon: 'Amazon',
+        flipkart: 'Flipkart',
+        myntra: 'Myntra',
+        ajio: 'Ajio',
+        loot: 'Loot Deal'
+      };
+      return map[storeKey] || 'Deal';
+    }
+
+    function parseDiscount(deal) {
+      if (typeof deal.discount === 'number') return deal.discount;
+      const text = `${deal.discount || ''} ${deal.title || ''}`;
+      const match = text.match(/(\d{1,2})\s*%\s*off/i) || text.match(/(\d{1,2})%/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function parsePrice(deal) {
+      const raw = deal.price ?? deal.offerPrice ?? deal.dealPrice;
+      if (typeof raw === 'number') return raw;
+      if (typeof raw === 'string') {
+        const num = Number(raw.replace(/[^\d.]/g, ''));
+        return Number.isFinite(num) && num > 0 ? num : Number.POSITIVE_INFINITY;
+      }
+      return Number.POSITIVE_INFINITY;
+    }
+
+    function formatPrice(val) {
+      if (val === undefined || val === null || val === '') return '';
+      if (typeof val === 'number') return '₹' + val.toLocaleString('en-IN');
+      const str = String(val).trim();
+      return str.startsWith('₹') ? str : '₹' + str;
+    }
+
+    function renderSkeletons() {
+      listEl.innerHTML = `
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      `;
+    }
+
+    function renderDeals() {
+      const query = searchInput.value.trim().toLowerCase();
+      const sortBy = sortSelect.value;
+
+      let filtered = allDeals.filter(d => {
+        const store = detectStore(d);
+        const matchesStore = activeStore === 'all' || store === activeStore;
+        const matchesQuery = !query || `${d.title || ''} ${d.time || ''} ${store}`.toLowerCase().includes(query);
+        return matchesStore && matchesQuery;
       });
+
+      if (sortBy === 'discount') {
+        filtered = [...filtered].sort((a, b) => parseDiscount(b) - parseDiscount(a));
+      } else if (sortBy === 'price-asc') {
+        filtered = [...filtered].sort((a, b) => parsePrice(a) - parsePrice(b));
+      }
+
+      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'deal' : 'deals'} shown`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="state-box">
+            <strong>No matching deals right now</strong>
+            <span>Try clearing your search or switching store filters. New loots drop shortly.</span>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(d => {
+        const store = detectStore(d);
+        const discountVal = parseDiscount(d);
+        const href = escapeHtml(safeUrl(d.link));
+        const priceNow = formatPrice(d.price ?? d.offerPrice ?? d.dealPrice);
+        const priceOld = formatPrice(d.mrp ?? d.originalPrice ?? d.oldPrice);
+        const imgSrc = d.image ? escapeHtml(safeUrl(d.image)) : '';
+
+        return `
+          <article class="deal">
+            <div class="deal-left">
+              ${
+                imgSrc && imgSrc !== '#'
+                  ? `<img class="deal-thumb" src="${imgSrc}" alt="${escapeHtml(d.title)}" loading="lazy" onerror="this.style.display='none'">`
+                  : `<div class="deal-icon-box" aria-hidden="true">⚡</div>`
+              }
+              <div class="deal-content">
+                <div class="badges">
+                  <span class="store-badge store-${store}">${storeLabel(store)}</span>
+                  ${discountVal > 0 ? `<span class="discount-pill">${discountVal}% OFF</span>` : ''}
+                </div>
+                <div class="deal-title">${escapeHtml(d.title)}</div>
+                ${
+                  priceNow || priceOld
+                    ? `<div class="price-row">
+                        ${priceNow ? `<span class="price-now">${escapeHtml(priceNow)}</span>` : ''}
+                        ${priceOld ? `<span class="price-old">${escapeHtml(priceOld)}</span>` : ''}
+                      </div>`
+                    : ''
+                }
+                <div class="meta">${escapeHtml(d.time || 'Just dropped')}</div>
+              </div>
+            </div>
+            <div class="deal-actions">
+              <button type="button" class="copy-btn" data-url="${href}" title="Copy deal link">Copy</button>
+              <a class="grab-btn" href="${href}" target="_blank" rel="nofollow sponsored">Grab Deal →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadDeals() {
+      renderSkeletons();
+      countLabel.textContent = 'Updating...';
+      try {
+        const r = await fetch('deals.json?t=' + Date.now());
+        if (!r.ok) throw new Error('Network response was not ok');
+        const deals = await r.json();
+        if (!Array.isArray(deals) || !deals.length) {
+          allDeals = [];
+          countLabel.textContent = '0 deals';
+          listEl.innerHTML = `
+            <div class="state-box">
+              <strong>New deals dropping shortly.</strong>
+              <span>Check back in a few minutes for fresh price drops.</span>
+            </div>
+          `;
+          return;
+        }
+        allDeals = deals;
+        renderDeals();
+      } catch (err) {
+        countLabel.textContent = 'Offline';
+        listEl.innerHTML = `
+          <div class="state-box">
+            <strong>Could not load deals right now</strong>
+            <span>New deals dropping shortly or feed is temporarily unavailable.</span>
+          </div>
+        `;
+      }
+    }
+
+    storeChipsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      activeStore = btn.dataset.store;
+      storeChipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
+      renderDeals();
+    });
+
+    searchInput.addEventListener('input', renderDeals);
+    sortSelect.addEventListener('change', renderDeals);
+    refreshBtn.addEventListener('click', loadDeals);
+
+    listEl.addEventListener('click', async e => {
+      const copyBtn = e.target.closest('.copy-btn');
+      if (!copyBtn) return;
+      const url = copyBtn.dataset.url;
+      if (!url || url === '#') return;
+      try {
+        await navigator.clipboard.writeText(url);
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = prev;
+          copyBtn.classList.remove('copied');
+        }, 1600);
+      } catch (_) {}
+    });
+
+    loadDeals();
   </script>
 </body>
 </html>
