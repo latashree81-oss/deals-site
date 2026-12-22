@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily India Loot Deals & Price Drops</title>
+  <meta name="description" content="Latest curated Flipkart, Amazon, Myntra and Ajio discounts updated automatically." />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; background: #0f172a; color: #f8fafc; }
+    h1 { font-size: 1.5rem; margin-bottom: 16px; }
+    .deal { background: #1e293b; border-radius: 10px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .deal a { background: #22c55e; color: #052e16; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 6px; white-space: nowrap; }
+    .meta { color: #94a3b8; font-size: 0.8rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>🔥 Today's Best Deals</h1>
+  <div id="list">Loading latest deals...</div>
+  <script>
+    fetch('deals.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(deals => {
+        const el = document.getElementById('list');
+        if (!deals.length) { el.innerHTML = '<p>New deals dropping shortly.</p>'; return; }
+        el.innerHTML = deals.map(d =>
+          `<div class="deal">
+            <div><div>${d.title}</div><div class="meta">${d.time || ''}</div></div>
+            <a href="${d.link}" target="_blank" rel="nofollow sponsored">Grab Deal</a>
+          </div>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
